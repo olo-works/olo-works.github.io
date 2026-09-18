@@ -189,11 +189,17 @@
       background: rgba(43,173,184,.06);
     }
 
-    /* ── Discovery panel: 4 columns, alternating vertical auto-scroll ── */
+    /* ── Discovery strip: a 2-column auto-scroll of clickable images,
+       filling the panel's full height. Pure-CSS looping (each column's
+       track is the shuffled image list duplicated once, animated
+       0 → -50%) — the browser's animation engine handles the wrap, so
+       there is no JS driving it frame-by-frame and nothing to desync or
+       reset. ── */
     .hz-discovery {
       width: 44vw;
-      min-width: 480px;
-      padding: 40px 32px;
+      min-width: 420px;
+      max-width: 640px;
+      padding: 0 32px; /* full-bleed top/bottom, matching the hero panels beside it */
       overflow: hidden;
     }
     .hz-discovery-grid {
@@ -204,8 +210,6 @@
     .hz-col {
       flex: 1;
       overflow: hidden;
-      position: relative;
-      height: 100%;
     }
     .hz-col-track {
       display: flex;
@@ -213,6 +217,22 @@
       gap: 10px;
       width: 100%;
       will-change: transform;
+      animation-timing-function: linear;
+      animation-iteration-count: infinite;
+    }
+    .hz-col-track.dir-up { animation-name: hzScrollUp; }
+    .hz-col-track.dir-down { animation-name: hzScrollDown; }
+    @keyframes hzScrollUp {
+      from { transform: translateY(0); }
+      to   { transform: translateY(-50%); }
+    }
+    @keyframes hzScrollDown {
+      from { transform: translateY(-50%); }
+      to   { transform: translateY(0); }
+    }
+    .hz-col-track a {
+      display: block;
+      flex-shrink: 0;
     }
     .hz-col-track img {
       width: 100%;
@@ -264,7 +284,8 @@
       .hz-discovery {
         width: 100%;
         min-width: 0;
-        padding: 24px 20px;
+        max-width: none;
+        padding: 0 20px;
         height: 60vh;
       }
     }
@@ -343,7 +364,7 @@
     </section>
 
     <!-- 2. TRANSPORTATION DESIGN — full-bleed hero, title, short copy, CTA -->
-    <section class="hz-panel hz-discipline" data-tag="transportation">
+    <section class="hz-panel hz-discipline" data-tag="Transportation">
       <div class="hz-discipline-media">
         <img src="images/photoprojects/no1concept/amb2.png" alt="Transportation Design"/>
       </div>
@@ -361,7 +382,7 @@
     </section>
 
     <!-- 3. INDUSTRIAL DESIGN — same pattern -->
-    <section class="hz-panel hz-discipline" data-tag="industrial">
+    <section class="hz-panel hz-discipline" data-tag="Industrial">
       <div class="hz-discipline-media">
         <img src="{{ industrial_hero.cover }}" alt="Industrial Design"/>
       </div>
@@ -378,7 +399,7 @@
       </a>
     </section>
 
-    <!-- 4. DISCOVERY CAROUSEL — 4 columns, alternating direction, full pool, no relation to sections above -->
+    <!-- 4. DISCOVERY STRIP — small, centered, 2-column auto-scroll of clickable images, full pool, no relation to sections above -->
     <section class="hz-panel hz-discovery">
       <div class="hz-discovery-grid" id="discoveryGrid"></div>
     </section>
@@ -406,14 +427,18 @@
   }, { passive: false });
 
   // ═══════════════════════════════════════════════════════════════
-  // DISCOVERY CAROUSEL — 4 independent columns, alternating direction,
-  // same shuffle/reload logic as the old single-column feed, just run
-  // 4× in parallel with alternating sign on speed.
+  // DISCOVERY STRIP — 2 columns, alternating direction. Pure-CSS loop:
+  // each column's track is the full shuffled image pool laid out TWICE
+  // back-to-back, animated from translateY(0) to translateY(-50%). Since
+  // the second half is pixel-identical to the first, the moment the
+  // animation "restarts" the frame is indistinguishable from the one
+  // before it — a seamless, infinite loop with no JS running per frame,
+  // no drift, and nothing to reset. Every image in the pool appears once
+  // per full cycle (no repeats) before the loop comes back around.
   // ═══════════════════════════════════════════════════════════════
   const grid = document.getElementById('discoveryGrid');
-  const COL_COUNT = 4;
-  const SPEED = 0.6;
-  const IMAGES_PER_COL = 6;
+  const COL_COUNT = 2;
+  const PX_PER_SECOND = 36; // scroll speed, roughly matching the old feel
 
   function shuffle(arr) {
     const a = [...arr];
@@ -424,6 +449,23 @@
     return a;
   }
 
+  // Resolves only once the image has actually decoded, so the strip only
+  // ever reveals fully-loaded, correctly-sized images — nothing pops in.
+  function loadLink(imgData) {
+    return new Promise(resolve => {
+      const img = new Image();
+      img.alt = imgData.title;
+      img.onload = img.onerror = () => {
+        const link = document.createElement('a');
+        link.href = imgData.url;
+        link.title = imgData.title;
+        link.appendChild(img);
+        resolve(link);
+      };
+      img.src = imgData.src;
+    });
+  }
+
   function buildColumn(index) {
     const col = document.createElement('div');
     col.className = 'hz-col';
@@ -432,51 +474,19 @@
     track.className = 'hz-col-track';
     col.appendChild(track);
 
-    const direction = index % 2 === 0 ? -1 : 1; // alternate up/down
-    let offset = direction === -1 ? 0 : -9999; // set properly after first render
-    let speed = SPEED * direction;
+    const single = shuffle(ALL_IMAGES);   // every image once, no repeats
+    const doubled = single.concat(single); // duplicated once for the seamless -50% loop
 
-    function fillBatch() {
-      track.innerHTML = '';
-      const batch = shuffle(ALL_IMAGES).slice(0, IMAGES_PER_COL);
-      batch.forEach(imgData => {
-        const img = document.createElement('img');
-        img.src = imgData.src;
-        img.alt = imgData.title;
-        img.loading = 'lazy';
-        track.appendChild(img);
-      });
-    }
+    Promise.all(doubled.map(loadLink)).then(links => {
+      links.forEach(link => track.appendChild(link));
 
-    fillBatch();
+      const singleHeight = track.scrollHeight / 2;
+      track.style.animationDuration = (singleHeight / PX_PER_SECOND) + 's';
+      // Only add the animation once size + duration are correct, so it
+      // never starts mid-calculation.
+      track.classList.add(index % 2 === 0 ? 'dir-up' : 'dir-down');
+    });
 
-    function animate() {
-      // Read current transform position
-      const style = window.getComputedStyle(track);
-      const matrix = new DOMMatrixReadOnly(style.transform);
-      let y = matrix.m42 + speed;
-
-      const trackHeight = track.scrollHeight;
-      const colHeight = col.clientHeight;
-
-      if (direction === -1 && y <= -trackHeight) {
-        y = colHeight;
-        fillBatch();
-      } else if (direction === 1 && y >= colHeight) {
-        y = -trackHeight;
-        fillBatch();
-      }
-
-      track.style.transform = `translateY(${y}px)`;
-      requestAnimationFrame(animate);
-    }
-
-    // Stagger the start position so columns don't look synced
-    track.style.transform = direction === -1
-      ? `translateY(0px)`
-      : `translateY(-${track.scrollHeight}px)`;
-
-    requestAnimationFrame(animate);
     return col;
   }
 

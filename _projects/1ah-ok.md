@@ -5,7 +5,7 @@ order: 1
 year: 2023
 client: "Università degli studi Mediterranea for Orografie"
 role: "Product Design, Font Design"
-tags: [Product]
+tags: [Industrial]
 accent: "#c21714"
 accent_dark: "#9a0b09"
 accent_bg: "#dcc7c7"

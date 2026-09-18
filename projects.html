@@ -37,7 +37,7 @@ permalink: /projects.html
   white-space: nowrap;
 }
 .ctrl-btn:hover { color: var(--teal); }
-.ctrl-btn.active { color: var(--teal);x  }
+.ctrl-btn.active { color: var(--teal) }
 
 /* ══════════════════════════════════════════════════════════
    GALLERY TRACK — desktop: horizontal scroll-jacked row of
@@ -54,15 +54,15 @@ permalink: /projects.html
   overflow-y: hidden;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
-  cursor: grab;
+  cursor: none;
   user-select: none;
 }
 .proj-wrap::-webkit-scrollbar { display: none; }
-.proj-wrap.grabbing { cursor: grabbing; }
+.proj-wrap.grabbing { cursor: none; }
 
 .proj-track {
   display: flex;
-  align-items: center;
+  align-items: flex-start;   /* was: center */
   height: 100%;
   width: max-content;
   gap: 56px;
@@ -163,7 +163,7 @@ permalink: /projects.html
   letter-spacing: 0;
   line-height: 1.3;
   color: var(--ink);          /* or var(--teal) if you want the "active" look exactly */
-  max-width: 50%;
+  max-width: 90%;
 }
 .proj-year {
   font-family: var(--mono);
@@ -195,7 +195,7 @@ permalink: /projects.html
     position: static;
     inset: auto;
     overflow: visible;
-    cursor: auto;
+    cursor: none;
   }
   .proj-track {
     display: flex;
@@ -219,9 +219,9 @@ permalink: /projects.html
 
 <div class="proj-controls">
   <div class="ctrl-group">
-    <button class="ctrl-btn" data-tag="transportation"><span class="lang it">Trasportation</span><span class="lang en">Transportation</span></button>
+    <button class="ctrl-btn" data-tag="Transportation"><span class="lang it">Trasportation</span><span class="lang en">Transportation</span></button>
     <button class="ctrl-btn active" data-tag="all"><span class="lang it">Tutti</span><span class="lang en">All</span></button>
-    <button class="ctrl-btn" data-tag="industrial"><span class="lang it">Industrial</span><span class="lang en">Industrial</span></button>
+    <button class="ctrl-btn" data-tag="Industrial"><span class="lang it">Industrial</span><span class="lang en">Industrial</span></button>
   </div>
 </div>
 
@@ -290,11 +290,15 @@ permalink: /projects.html
     wrap.scrollLeft = startLeft - (e.pageX - startX) * 1.15;
   });
 
-  /* Filter */
+  /* Filter — tag casing is inconsistent across sources (button labels,
+     project frontmatter, ?tag= links), so compare case-insensitively and
+     match whole tags rather than a raw substring. */
   function applyFilter(tag) {
-    document.querySelectorAll('[data-tag]').forEach(b => b.classList.toggle('active', b.dataset.tag === tag));
+    const norm = (tag || '').toLowerCase();
+    document.querySelectorAll('[data-tag]').forEach(b => b.classList.toggle('active', b.dataset.tag.toLowerCase() === norm));
     document.querySelectorAll('.proj-card').forEach(el => {
-      el.style.display = (tag === 'all' || el.dataset.tags.includes(tag)) ? 'flex' : 'none';
+      const tags = el.dataset.tags.toLowerCase().split(/\s+/);
+      el.style.display = (norm === 'all' || tags.includes(norm)) ? 'flex' : 'none';
     });
   }
   document.querySelectorAll('[data-tag]').forEach(b => b.addEventListener('click', () => applyFilter(b.dataset.tag)));

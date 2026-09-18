@@ -5,7 +5,7 @@ order: 5
 year: 2025
 client: "RCR Cristalleria Italiana"
 role: "Product Design"
-tags: [Product]
+tags: [Industrial]
 accent: "#00B4D8"
 accent_dark: "#0077A8"
 accent_bg: "#E0F4FA"

@@ -5,7 +5,7 @@ order: 4
 year: 2024
 client: "Bachelor's Degree Thesis"
 role: "Product Design, UX Design, Graphic Design"
-tags: [Product, Industrial, Visual]
+tags: [transportation]
 accent: "#245db2"
 accent_dark: "#15468e"
 accent_bg: "#c9cfd9"

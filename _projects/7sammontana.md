@@ -5,13 +5,13 @@ order: 7
 year: 2025
 client: "Sammontana S.p.A."
 role: "Product Design"
-tags: [Product, Brand]
+tags: [Industrial]
 accent: "#9c9c0b"
 accent_dark: "#9d9d06"
 accent_bg: "#dcdcc6"
 accent_white: "#eeeee8"
 cover: /images/photoprojects/Sammontana/cover.png
-excerpt_text: "A retail design system for Sammontana, the Italian ice cream brand founded in 1946, covering fridges, signage, merchandise and packaging designed to adapt to any point of sale without losing brand identity."
+excerpt_text: "A retail design system for Sammontana Fridges, designed to adapt to any point of sale without losing brand identity."
 gallery:
   - src: /images/photoprojects/Sammontana/cover.png
     alt: "Verti vertical fridge"

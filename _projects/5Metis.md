@@ -5,7 +5,7 @@ order: 4
 year: 2025
 client: "Sofable"
 role: "Product Design"
-tags: [Product]
+tags: [Industrial]
 accent: "#E8522A"
 accent_dark: "#B83D18"
 accent_bg: "#F2EBE8"

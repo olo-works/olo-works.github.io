@@ -284,7 +284,7 @@ h4 { font-family: var(--sans-wide); font-weight: 500; font-size: var(--fs-h4); l
   color: rgba(255,255,255,.35);
   padding: 8px 14px;
   border-radius: 4px;
-  cursor: pointer;
+  cursor: none;
   transition: color .2s, background .2s;
   user-select: none;
   white-space: nowrap;
@@ -323,8 +323,6 @@ h4 { font-family: var(--sans-wide); font-weight: 500; font-size: var(--fs-h4); l
 @media(max-width:900px) {
   .page-main { padding: 0 24px 80px 24px; }
   .site-footer { padding: 24px; flex-direction: column; gap: 8px; text-align: center; }
-  body { cursor: auto; }
-  #cursor, #cursor-ring { display: none; }
   #rail { display: none; }
   #mob { display: flex; }
 

@@ -43,9 +43,9 @@ if (cur && !isTouchDevice) {
   // Flat right-pointing triangle via border trick. Tip sits at the actual
   // pointer position (translate(0,-50%) — hotspot at the point, not center).
   function setDefaultShape() {
-    cur.style.borderTop    = '6px solid transparent';
-    cur.style.borderBottom = '6px solid transparent';
-    cur.style.borderLeft   = '11px solid var(--teal)';
+    cur.style.borderTop    = '8px solid transparent';
+    cur.style.borderBottom = '8px solid transparent';
+    cur.style.borderLeft   = '14px solid var(--teal)';
     cur.style.borderRight  = '0';
     cur.style.transform    = 'translate(0,-50%)';
     cur.style.background   = 'transparent';
@@ -54,9 +54,9 @@ if (cur && !isTouchDevice) {
   // Hover state: larger, filled solid — an instant cut, not a grown/eased
   // version of the same shape. Reads as "this row is selected."
   function setHoverShape() {
-    cur.style.borderTop    = '9px solid transparent';
-    cur.style.borderBottom = '9px solid transparent';
-    cur.style.borderLeft   = '16px solid var(--teal)';
+    cur.style.borderTop    = '12px solid transparent';
+    cur.style.borderBottom = '12px solid transparent';
+    cur.style.borderLeft   = '21px solid var(--teal)';
     cur.style.borderRight  = '0';
     cur.style.transform    = 'translate(0,-50%)';
     cur.style.background   = 'transparent';
@@ -74,13 +74,13 @@ if (cur && !isTouchDevice) {
   // Press feedback is an instant size drop, not an eased scale.
   document.addEventListener('mousedown', () => {
     if (hovering) {
+      cur.style.borderTop    = '9px solid transparent';
+      cur.style.borderBottom = '9px solid transparent';
+      cur.style.borderLeft   = '17px solid var(--teal)';
+    } else {
       cur.style.borderTop    = '7px solid transparent';
       cur.style.borderBottom = '7px solid transparent';
-      cur.style.borderLeft   = '13px solid var(--teal)';
-    } else {
-      cur.style.borderTop    = '5px solid transparent';
-      cur.style.borderBottom = '5px solid transparent';
-      cur.style.borderLeft   = '9px solid var(--teal)';
+      cur.style.borderLeft   = '12px solid var(--teal)';
     }
   });
   document.addEventListener('mouseup', () => {

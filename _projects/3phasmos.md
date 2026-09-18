@@ -5,7 +5,7 @@ order: 3
 year: 2024
 client: "Università degli studi Mediterranea di Reggio Calabria"
 role: "Product Design"
-tags: [Product]
+tags: [Industrial]
 accent: "#B8860B"
 accent_dark: "#8B6508"
 accent_bg: "#E8E4D0"
