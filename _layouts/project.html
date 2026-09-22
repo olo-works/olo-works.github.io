@@ -866,6 +866,13 @@ layout: default
     margin: 0;
     white-space: nowrap;
     padding: 10px 0;
+    /* Fallback for when JS hasn't run yet / is disabled — a long title
+       clips cleanly with an ellipsis instead of silently overflowing the
+       sidebar. The fitProjectTitle script below shrinks the font instead,
+       so in practice this rarely engages. */
+    max-height: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .proj-back-rail {
@@ -1330,6 +1337,34 @@ layout: default
     lbImg.alt = alt;
     lb.classList.add('open');
   }
+
+  // Shrink the vertical sidebar title to fit whenever it's longer than
+  // the fixed-height slot between the two nav arrows allows — writing-mode
+  // is vertical-rl there, so the text's "length" is expressed as the
+  // element's height, and a long title (e.g. "B2B for Sammontana") would
+  // otherwise get clipped by the wrapper's overflow:hidden.
+  (function fitProjectTitle() {
+    const wrapper = document.querySelector('.proj-title-wrapper');
+    const title = document.querySelector('.proj-title');
+    if (!wrapper || !title) return;
+
+    const MIN_FONT_PX = 22;
+
+    function fit() {
+      title.style.fontSize = '';
+      if (window.innerWidth <= 900) return; // mobile layout is horizontal + wraps, no fitting needed
+
+      const available = wrapper.clientHeight;
+      let fontSize = parseFloat(getComputedStyle(title).fontSize);
+      while (title.scrollHeight > available && fontSize > MIN_FONT_PX) {
+        fontSize -= 2;
+        title.style.fontSize = fontSize + 'px';
+      }
+    }
+
+    fit();
+    window.addEventListener('resize', fit);
+  })();
 
   (function() {
     // Carousel functionality (top gallery — unchanged, still auto-scrolling)
