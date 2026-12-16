@@ -250,6 +250,13 @@
     @media (max-width: 900px) {
       #rail { display: none; }
 
+      /* html,body's height:100% only matters for the desktop 100vh
+         horizontal scroller — on mobile it was forcing the page to stay
+         one full viewport tall even after content (now much shorter,
+         with the image strip removed) ended well short of that, leaving
+         a large blank gap above the bottom nav bar. */
+      html, body { height: auto; }
+
       .hz-wrap {
         margin-left: 0;
         height: auto;
@@ -269,25 +276,25 @@
         min-width: 0;
         border-right: none;
         border-bottom: 1px solid var(--line);
-        height: auto;
-        /* Short on mobile: aspect-ratio kept within the 4:5–16:9 range,
-           landing near the 16:9 end so the panel reads as a strip, not
-           a full-height hero. Adjust this ratio alone to taste. */
-        aspect-ratio: 16 / 9;
+        /* The two panels split the screen in half, each a clean block —
+           image fills the block, title/arrow bar sits at its bottom edge
+           (via .hz-discipline-media's flex:1 + .hz-discipline-footer's
+           flex-shrink:0, unchanged below). The split is out of the
+           viewport MINUS the fixed bottom nav pill's footprint (height +
+           its bottom offset + a little breathing room), so the second
+           panel's footer bar lands clear of the nav instead of under it. */
+        height: calc((100vh - 88px) / 2);
         min-height: 0;
       }
-      .hz-discipline-media { padding: 5px; }
+      .hz-discipline-media { padding: 0; }
       .hz-discipline-title { padding: 16px 20px; font-size: var(--fs-h4); }
       .hz-discipline-arrow { width: 76px; }
       .hz-discipline-arrow svg { width: 30px; height: 30px; }
 
-      .hz-discovery {
-        width: 100%;
-        min-width: 0;
-        max-width: none;
-        padding: 0 20px;
-        height: 60vh;
-      }
+      /* Scrolling image strip removed on mobile entirely — not just
+         shortened. The JS below also skips building it so no image
+         requests fire for a section that's never shown. */
+      .hz-discovery { display: none; }
     }
   </style>
 </head>
@@ -351,7 +358,7 @@
   // First project per discipline — used only as the fallback hero image
   // if a page doesn't set one manually below.
   {% assign transport_hero = all_projects | where_exp: "p", "p.tags contains 'transportation'" | first %}
-  {% assign industrial_hero = all_projects | where_exp: "p", "p.tags contains 'industrial'" | first %}
+  {% assign industrial_hero = all_projects | where_exp: "p", "p.tags contains 'Industrial'" | first %}
 </script>
 <script src="/main.js?v=4"></script>
 
@@ -490,8 +497,13 @@
     return col;
   }
 
-  for (let i = 0; i < COL_COUNT; i++) {
-    grid.appendChild(buildColumn(i));
+  // The whole strip is hidden on mobile (see .hz-discovery in the
+  // mobile media query) — skip building it there too, so no image
+  // requests fire for a section that's never shown.
+  if (!isMobile()) {
+    for (let i = 0; i < COL_COUNT; i++) {
+      grid.appendChild(buildColumn(i));
+    }
   }
 
 })();
