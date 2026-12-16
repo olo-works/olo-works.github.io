@@ -101,26 +101,3 @@ Departing from the simplified interfaces of modern vehicles, the UI adopts a neo
 </div>
 
 </div>
-
-<div class="split-section" markdown="1">
-
-<div class="split-section-media">
-  <div class="mini-carousel-viewport">
-    <div class="mini-carousel-track">
-      <div class="mini-carousel-slide">
-        <img class="lightbox-trigger" src="/images/photoprojects/no1concept/context2.png" alt="Off-road context" />
-      </div>
-      <div class="mini-carousel-slide">
-        <img class="lightbox-trigger" src="/images/photoprojects/no1concept/context.png" alt="All-terrain scenario" />
-      </div>
-    </div>
-  </div>
-</div>
-
-<div class="split-section-text" markdown="1">
-
-## An all-terrain vehicle
-
-Ground clearance became the clearest test of the shooting-brake premise: could the car's proportions survive being lifted for rough terrain without losing the visual tension that makes it read as exotic? An adjustable ride height lets the silhouette shift between a low, road-focused stance and a raised all-terrain posture, while consistent surfacing and shared design cues keep the character intact across both conditions.
-
-</div>
