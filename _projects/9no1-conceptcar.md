@@ -3,21 +3,21 @@ layout: project
 title: "No-ONE"
 order: 9
 year: 2025
-client: " Personal Project"
+client: "Personal Project"
 role: "Car Design"
 tags: [transportation]
 cover: /images/photoprojects/no1concept/Untitled10.png
 excerpt_text: "A personal styling exercise integrating the functionality of a shooting brake into the architecture of an exotic sportscar, exploring what happens when utility takes higher priority than pure performance."
 gallery:
   - src: /images/photoprojects/no1concept/amb2.png
-    alt: "Primary logo lockup"
+    alt: "No-ONE from above, with doors and tailgate open"
     layout: wide
   - src: /images/photoprojects/no1concept/Untitled4.png
-    alt: "Color system"
+    alt: "Front detail, hood and air intake"
   - src: /images/photoprojects/no1concept/Untitled7.png
-    alt: "Type specimen"
+    alt: "Rear detail, tail light and exhausts"
   - src: /images/photoprojects/no1concept/Untitled3.png
-    alt: "Stationery suite"
+    alt: "Rear three-quarter view"
     layout: wide
 ---
 

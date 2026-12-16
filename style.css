@@ -71,12 +71,20 @@
     font-style: normal;
 }
 
+@font-face {
+    font-family: 'AhOk';
+    src: url('./custom%20fonts/AhOkBold.otf') format('opentype');
+    font-weight: 400 700;
+    font-style: normal;
+    font-display: swap;
+}
+
 :root {
   --teal:#2BADB8; --teal-d:#2BADB8; --teal-xl:#C2D6DC;
   --ink:#0D1F22; --ink-m:#1A3A3F; --muted:#5A7A80;
   --line:rgba(43,173,184,.8); --bg:#D0E0E5; --white:#E8F2F4;
   --sans:'Lunchtype',sans-serif; --sans-wide:'Lunchtype Expanded',sans-serif; --sans-cond:'Lunchtype Condensed',sans-serif;
-  --label:'Lunchtype',sans-serif; /* italic label/mono replacement — was IBM Plex Mono */
+  --label:'Lunchtype',sans-serif; --mono:var(--label); /* italic label/mono replacement — was IBM Plex Mono */
   --ease:cubic-bezier(.4,0,.2,1);
   --rail-w: 48px;
   --fs-micro:   .58rem;

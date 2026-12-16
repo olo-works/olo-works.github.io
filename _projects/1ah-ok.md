@@ -11,7 +11,7 @@ accent_dark: "#9a0b09"
 accent_bg: "#dcc7c7"
 accent_white: "#eee8e8"
 cover: /images/photoprojects/ahok/POSTER.png
-excerpt_text: "A"
+excerpt_text: "A living room system of chair, lamp, coffee table and coat rack, built from the letterforms of the expression 'ah ok'."
 gallery:
   - src: /images/photoprojects/ahok/9.png
     alt: "Complete system"
@@ -218,7 +218,7 @@ The four pieces share a coordinated dimensional system, so that chair, lamp, tab
 
 <!-- 4. BREATHER — pure visual beat, no text, breaks the split-section rhythm -->
 <div class="module-bleed">
-  <img src="/images/photoprojects/ahok/fc0ce0192702515.65dfb743a8e23.png" alt="Whisky glass detail" />
+  <img src="/images/photoprojects/ahok/fc0ce0192702515.65dfb743a8e23.png" alt="Coffee table o, detail" />
 </div>
 
 <div class="split-section" markdown="1">

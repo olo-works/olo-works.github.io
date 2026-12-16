@@ -57,15 +57,15 @@ One modular base, no fixed objects for fixed behaviours — furniture that shift
   </div>
   <div class="module-family-grid">
     <div class="module-family-item">
-      <img src="/images/projects/metis/render-lounge.png" alt="Lounge chair configuration" class="lb-img" />
+      <img src="/images/photoprojects/metis/CONTESTO 1.png" alt="Lounge chair configuration" class="lb-img" />
       <span class="module-family-caption">Lounge — cushions upright</span>
     </div>
     <div class="module-family-item">
-      <img src="/images/projects/metis/render-footrest.png" alt="Footrest configuration" class="lb-img" />
+      <img src="/images/photoprojects/metis/CONTESTO 3.png" alt="Footrest configuration" class="lb-img" />
       <span class="module-family-caption">Footrest — cushions stacked flat</span>
     </div>
     <div class="module-family-item">
-      <img src="/images/projects/metis/render-table.png" alt="Table configuration" class="lb-img" />
+      <img src="/images/photoprojects/metis/CONTESTO 2.png" alt="Table configuration" class="lb-img" />
       <span class="module-family-caption">Table — panel exposed, magnetic</span>
     </div>
   </div>
@@ -106,7 +106,7 @@ The base reveals the Sofable logo fully only from certain angles — a graphic r
   <div class="mini-carousel-viewport">
     <div class="mini-carousel-track">
       <div class="mini-carousel-slide">
-        <img class="lightbox-trigger" src="/images/projects/metis/render-lounge.png" alt="Cushion construction detail" />
+        <img class="lightbox-trigger" src="/images/photoprojects/metis/esploso.png" alt="Exploded view of the cushion: cover, padding, wood panel and joinery" />
       </div>
     </div>
   </div>

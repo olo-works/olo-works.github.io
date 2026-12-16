@@ -1,5 +1,3 @@
-console.log('main.js loaded, rail:', document.getElementById('rail'));
-
 // ── Custom cursor ──────────────────────────────────────────────────────────
 // Total rewrite, period-first rather than a cleanup of the old design.
 // The old dot+halo pair is gone — a second element orbiting the cursor is

@@ -165,7 +165,7 @@ Beyond the solar map, the family pulls from Y2K Futurism — fluid, iridescent, 
       <span class="module-family-caption">No.2 — denser arc</span>
     </div>
     <div class="module-family-item">
-      <img src="/images/projects/sun-dial/no3-daylight3.png" alt="No.3 Daylight" class="lb-img" />
+      <img src="/images/photoprojects/sun dial/3.png" alt="No.3 Daylight" class="lb-img" />
       <span class="module-family-caption">No.3 — asymmetric arc</span>
     </div>
   </div>

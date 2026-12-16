@@ -2,3 +2,16 @@ collections:
   projects:
     output: true
     permalink: /projects/:slug/
+
+exclude:
+  - PROJECT DRAFTS/
+  - images-backup/
+  - comandi terminal
+  - test.html
+  - optimize-images-inplace.js
+  - package.json
+  - package-lock.json
+  - node_modules/
+  - vendor/
+  - Gemfile
+  - Gemfile.lock

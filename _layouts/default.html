@@ -8,6 +8,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>{% if page.title %}{{ page.title }} — olo-works{% else %}olo-works{% endif %}</title>
   <link rel="stylesheet" href="/style.css"/>
+  <script>document.documentElement.setAttribute('data-lang', localStorage.getItem('lang') || 'it');</script>
   {% if page.extra_css %}<style>{{ page.extra_css }}</style>{% endif %}
 </head>
 <body>
