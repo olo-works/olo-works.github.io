@@ -1763,48 +1763,4 @@ layout: default
   document.getElementById('lb-close').addEventListener('click', () => lb.classList.remove('open'));
   lb.addEventListener('click', e => { if (e.target === lb) lb.classList.remove('open'); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('open'); });
-
-  // Color transition
-  const TARGET = {
-    teal:  '{{ page.accent      | default: "#2BADB8" }}',
-    bg:    '{{ page.accent_bg   | default: "#D0E0E5" }}',
-    white: '{{ page.accent_white| default: "#E8F2F4" }}',
-    line:  '{{ page.accent      | default: "#2BADB8" }}',
-  };
-  
-  function hexToRgb(hex) {
-    const h = hex.replace('#','');
-    return [parseInt(h.slice(0,2),16), parseInt(h.slice(2,4),16), parseInt(h.slice(4,6),16)];
-  }
-  
-  function lerpColor(a, b, t) {
-    return [Math.round(a[0]+(b[0]-a[0])*t), Math.round(a[1]+(b[1]-a[1])*t), Math.round(a[2]+(b[2]-a[2])*t)];
-  }
-  
-  function rgbToHex(c) { return '#' + c.map(v => v.toString(16).padStart(2,'0')).join(''); }
-
-  const prev = JSON.parse(sessionStorage.getItem('projectColors') || 'null') || TARGET;
-  sessionStorage.setItem('projectColors', JSON.stringify(TARGET));
-
-  if (prev.bg !== TARGET.bg || prev.teal !== TARGET.teal) {
-    const DURATION = 600, start = performance.now();
-    const from = { teal: hexToRgb(prev.teal), bg: hexToRgb(prev.bg), white: hexToRgb(prev.white), line: hexToRgb(prev.line) };
-    const to   = { teal: hexToRgb(TARGET.teal), bg: hexToRgb(TARGET.bg), white: hexToRgb(TARGET.white), line: hexToRgb(TARGET.line) };
-    const ease = t => t < .5 ? 2*t*t : -1+(4-2*t)*t;
-    
-    function tick(now) {
-      const t = ease(Math.min((now-start)/DURATION, 1));
-      const r = document.documentElement;
-      r.style.setProperty('--teal',  rgbToHex(lerpColor(from.teal,  to.teal,  t)));
-      r.style.setProperty('--bg',    rgbToHex(lerpColor(from.bg,    to.bg,    t)));
-      r.style.setProperty('--white', rgbToHex(lerpColor(from.white, to.white, t)));
-      r.style.setProperty('--line',  rgbToHex(lerpColor(from.line,  to.line,  t)));
-      document.body.style.background = rgbToHex(lerpColor(from.bg, to.bg, t));
-      const rail = document.getElementById('rail'), mob = document.getElementById('mob');
-      if (rail) rail.style.background = rgbToHex(lerpColor(from.bg, to.bg, t));
-      if (mob)  mob.style.background  = rgbToHex(lerpColor(from.bg, to.bg, t));
-      if (t < 1) requestAnimationFrame(tick);
-    }
-    requestAnimationFrame(tick);
-  }
 </script>

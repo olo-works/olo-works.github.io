@@ -92,7 +92,7 @@
     /* ── panel widths (desktop track) ── */
     .ab-bio { width: 30vw; min-width: 620px; max-width: 800px; }
     .ab-edu { width: 40vw; min-width: 420px; max-width: 620px; }
-    .ab-work { width: 42vw; min-width: 420px; max-width: 640px; }
+    .ab-work { width: max-content; min-width: 420px; } /* grows with its content so each skills line stays on one row */
     .ab-langs { width: 46vw; min-width: 420px; max-width: 700px; }
     .ab-tools { width: 50vw; min-width: 420px; max-width: 760px; }
     .ab-interests { width: 60vw; min-width: 420px; max-width: 940px; }
@@ -127,6 +127,7 @@
 
     /* ── work experience: role/company leads, year is a small label ── */
     .ab-work-item { display: flex; flex-direction: column; gap: 6px; }
+    .ab-work .ab-work-meta { white-space: nowrap; }
     .ab-work-year {
       font-family: var(--mono);
       font-size: .7rem;
@@ -262,6 +263,8 @@
       }
       .ab-cols::-webkit-scrollbar { display: none; }
       .ab-col { flex: 0 0 auto; min-width: 140px; }
+      .ab-work-item { flex: 0 0 240px; }
+      .ab-work .ab-work-meta { white-space: normal; }
 
       /* Tools: no horizontal scroll — wraps into a fixed 2-column grid */
       .ab-tools-cols {
@@ -344,14 +347,14 @@
       <div class="ab-body">
         <div class="ab-cols">
           <div class="ab-col">
-            <div class="ab-col-code">UNIRC</div>
-            <div class="ab-col-value"><span class="lang it">Laurea Triennale</span><span class="lang en">Bachelor's Degree</span></div>
-            <div class="ab-col-meta" style="color: var(--ink); font-family: var(--sans); font-size: 18px; line-height: 1.6; cursor: none;">2021 – 2024 · <span class="lang it">Università degli studi Mediterranea di Reggio Calabria</span><span class="lang en">University of Studies Mediterranea</span></div>
-          </div>
-          <div class="ab-col">
             <div class="ab-col-code">ISIA</div>
             <div class="ab-col-value"><span class="lang it">Laurea Magistrale</span><span class="lang en">Master's Degree</span></div>
             <div class="ab-col-meta" style="color: var(--ink); font-family: var(--sans); font-size: 18px; line-height: 1.6; cursor: none;">2025 – 2026 · <span class="lang it">ISIA Firenze</span><span class="lang en">ISIA Firenze</span></div>
+          </div>
+          <div class="ab-col">
+            <div class="ab-col-code">UNIRC</div>
+            <div class="ab-col-value"><span class="lang it">Laurea Triennale</span><span class="lang en">Bachelor's Degree</span></div>
+            <div class="ab-col-meta" style="color: var(--ink); font-family: var(--sans); font-size: 18px; line-height: 1.6; cursor: none;">2021 – 2024 · <span class="lang it">Università degli studi Mediterranea di Reggio Calabria</span><span class="lang en">University of Studies Mediterranea</span></div>
           </div>
         </div>
       </div>
@@ -362,6 +365,11 @@
       <h2 class="ab-title"><span class="lang it">Esperienze<br>Lavorative</span><span class="lang en">Work<br>Experience</span></h2>
       <div class="ab-body">
         <div class="ab-cols">
+          <div class="ab-work-item">
+            <div class="ab-work-role">MRK Studios</div>
+            <div class="ab-work-meta" style="color: var(--ink); font-family: var(--sans); font-size: 18px; line-height: 1.6; cursor: none;"><span class="lang it">Allestimenti, Cataloghi, Modellazione 3D, Rendering</span><span class="lang en">Exhibitions, Catalogues, 3D Modeling, Rendering</span></div>
+            <div class="ab-work-year" style="color: var(--ink); font-family: var(--sans); font-size: 18px; line-height: 1.6; cursor: none;">08/2026 - 10/2026 <br> Firenze, Italy</div>
+          </div>
           <div class="ab-work-item">
             <div class="ab-work-role">Nicolò dal 1920</div>
             <div class="ab-work-meta" style="color: var(--ink); font-family: var(--sans); font-size: 18px; line-height: 1.6; cursor: none;"><span class="lang it">Web design, Branding, Brand Identity Guidelines</span><span class="lang en">Web design, Branding, Brand Identity Guidelines</span></div>
@@ -507,6 +515,6 @@
 })();
 </script>
 
-<script src="/main.js"></script>
+<script src="/main.js?v=5"></script>
 </body>
 </html>

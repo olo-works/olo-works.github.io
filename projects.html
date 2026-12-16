@@ -69,6 +69,13 @@ permalink: /projects.html
   padding: 0 80px;
 }
 
+/* Filter change: the row fades out, swaps its cards, fades back in (same
+   timings as the page transitions). The cards' own entrance only plays once,
+   on page load. */
+.proj-track { transition: opacity .35s var(--ease); }
+.proj-track.switching { opacity: 0; transition-duration: .22s; }
+.proj-track.loaded .proj-card { animation: none; opacity: 1; }
+
 .proj-card {
   position: relative;
   flex-shrink: 0;
@@ -276,10 +283,11 @@ permalink: /projects.html
   }, { passive: false });
 
   /* Click-drag scroll, desktop only */
-  let dragging = false, startX = 0, startLeft = 0;
+  let dragging = false, dragged = false, startX = 0, startLeft = 0;
   wrap.addEventListener('mousedown', e => {
     if (isMobile()) return;
     dragging = true;
+    dragged = false;
     wrap.classList.add('grabbing');
     startX = e.pageX;
     startLeft = wrap.scrollLeft;
@@ -287,24 +295,61 @@ permalink: /projects.html
   document.addEventListener('mouseup', () => { dragging = false; wrap.classList.remove('grabbing'); });
   document.addEventListener('mousemove', e => {
     if (!dragging) return;
+    if (Math.abs(e.pageX - startX) > 5) dragged = true;
     wrap.scrollLeft = startLeft - (e.pageX - startX) * 1.15;
   });
+
+  // Releasing after a drag must not open the card under the cursor.
+  wrap.addEventListener('click', e => {
+    if (!dragged) return;
+    dragged = false;
+    e.preventDefault();
+    e.stopPropagation();
+  }, true);
 
   /* Filter — tag casing is inconsistent across sources (button labels,
      project frontmatter, ?tag= links), so compare case-insensitively and
      match whole tags rather than a raw substring. */
-  function applyFilter(tag) {
-    const norm = (tag || '').toLowerCase();
-    document.querySelectorAll('[data-tag]').forEach(b => b.classList.toggle('active', b.dataset.tag.toLowerCase() === norm));
+  const track   = document.getElementById('pTrack');
+  const buttons = [...document.querySelectorAll('[data-tag]')];
+  const FADE_MS = 220;
+  let current = 'all', timer;
+
+  function showCards(tag) {
     document.querySelectorAll('.proj-card').forEach(el => {
       const tags = el.dataset.tags.toLowerCase().split(/\s+/);
-      el.style.display = (norm === 'all' || tags.includes(norm)) ? 'flex' : 'none';
+      el.style.display = (tag === 'all' || tags.includes(tag)) ? 'flex' : 'none';
     });
   }
-  document.querySelectorAll('[data-tag]').forEach(b => b.addEventListener('click', () => applyFilter(b.dataset.tag)));
+
+  function applyFilter(tag, animate) {
+    const norm = (tag || '').toLowerCase();
+    if (norm === current || !buttons.some(b => b.dataset.tag.toLowerCase() === norm)) return;
+    current = norm;
+    buttons.forEach(b => b.classList.toggle('active', b.dataset.tag.toLowerCase() === norm));
+    if (!animate) { showCards(norm); return; }
+
+    track.classList.add('switching');
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      track.classList.add('loaded');
+      showCards(norm);
+      wrap.scrollLeft = 0;
+      if (isMobile()) window.scrollTo({ top: 0, behavior: 'instant' });
+      track.classList.remove('switching');
+    }, FADE_MS);
+  }
+
+  buttons.forEach(b => b.addEventListener('click', () => {
+    applyFilter(b.dataset.tag, true);
+    // Keep the address in step with the filter, so it can be copied and shared.
+    const url = new URL(location.href);
+    if (current === 'all') url.searchParams.delete('tag');
+    else url.searchParams.set('tag', current);
+    history.replaceState(history.state, '', url);
+  }));
 
   /* Land pre-filtered if arriving via ?tag=transportation / ?tag=industrial */
-  const urlTag = new URLSearchParams(window.location.search).get('tag');
-  if (urlTag) applyFilter(urlTag);
+  applyFilter(new URLSearchParams(location.search).get('tag'), false);
 })();
 </script>

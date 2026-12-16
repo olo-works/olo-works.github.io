@@ -109,6 +109,22 @@ h4 { font-family: var(--sans-wide); font-weight: 500; font-size: var(--fs-h4); l
 #cursor{position:fixed;width:0;height:0;top:0;left:0;pointer-events:none;z-index:9999;}
 #cursor-ring{display:none;}
 
+/* The system cursor never shows inside the site on mouse devices, whatever
+   cursor an element or the browser asks for (links, buttons, inputs...). */
+@media (hover: hover), (pointer: fine) {
+  *, *::before, *::after { cursor: none !important; }
+}
+
+/* ── Page transitions ─────────────────────── */
+/* Only the page content fades, revealing the background color. Rail, mobile
+   nav, filter bar, language button and cursor are never touched. */
+.page-main, .hz-wrap, .ab-wrap { animation: pageIn .35s var(--ease) backwards; }
+@keyframes pageIn { from { opacity: 0; } }
+.page-leaving .page-main, .page-leaving .hz-wrap, .page-leaving .ab-wrap {
+  opacity: 0;
+  transition: opacity .22s var(--ease);
+}
+
 /* ── Rail nav ─────────────────────────────── */
 #rail {
   position: fixed;
@@ -119,8 +135,8 @@ h4 { font-family: var(--sans-wide); font-weight: 500; font-size: var(--fs-h4); l
   flex-direction: column;
   align-items: center;
   padding: 20px 0 12px 0;
-  background: #D0E0E5;
-  border-right: 1px solid rgba(43,173,184,.8);
+  background: var(--bg);
+  border-right: 1px solid var(--line);
   transition: width .32s var(--ease);
   overflow-x: hidden;
   overflow-y: auto;
